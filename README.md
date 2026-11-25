@@ -1,6 +1,6 @@
 # 걸어가는 길
 
-방성민의 기술 블로그입니다. [공개 블로그](https://elian-bang.github.io/bangseongmin.github.io/)
+방성민의 기술 블로그입니다. [공개 블로그](https://elian-bang.github.io/)
 
 ## 글 추가하기
 
