@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 593" role="img" aria-labelledby="title desc">
+  <title id="title">A3 실행에 단서 재시도를 붙인 3회 결과</title>
+  <desc id="desc">첫 시도 정답은 1회차 45, 2회차 37, 3회차 39였다. 시간 초과 문항에만 재시도를 붙인 최종 정답은 각각 46, 37, 41로 +1, +0, +2였다.</desc>
+  <g font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+    <rect x="0" y="0" width="660" height="593" rx="22" fill="#f5f3ec"/>
+    <text x="28" y="39" fill="#196451" font-size="20" font-weight="800">WEEK 07</text>
+    <text x="28" y="81" fill="#182e29" font-size="31" font-weight="790">시간 초과 재시도, 3회 전체</text>
+    <text x="28" y="113" fill="#4b6259" font-size="23" font-weight="600">Olist 49문항 · 재시도는 시간 초과 문항에만</text>
+    <rect x="28" y="147" width="604" height="142" rx="12" fill="#fffdf8"/>
+    <text x="46" y="183" fill="#182e29" font-size="28" font-weight="780">1회차 · +1</text>
+    <text x="46" y="225" fill="#4b6259" font-size="22" font-weight="700">첫 시도</text>
+    <rect x="270" y="209" width="236" height="20" rx="4" fill="#e3efe6"/>
+    <rect x="270" y="209" width="217" height="20" rx="4" fill="#547065"/>
+    <text x="611" y="226" fill="#182e29" font-size="24" font-weight="770" text-anchor="end">45/49</text>
+    <text x="46" y="267" fill="#196451" font-size="22" font-weight="700">재시도 뒤</text>
+    <rect x="270" y="251" width="236" height="20" rx="4" fill="#e3efe6"/>
+    <rect x="270" y="251" width="222" height="20" rx="4" fill="#196451"/>
+    <text x="611" y="268" fill="#182e29" font-size="24" font-weight="770" text-anchor="end">46/49</text>
+    <rect x="28" y="292" width="604" height="142" rx="12" fill="#fffdf8"/>
+    <text x="46" y="328" fill="#182e29" font-size="28" font-weight="780">2회차 · +0</text>
+    <text x="46" y="370" fill="#4b6259" font-size="22" font-weight="700">첫 시도</text>
+    <rect x="270" y="354" width="236" height="20" rx="4" fill="#e3efe6"/>
+    <rect x="270" y="354" width="178" height="20" rx="4" fill="#547065"/>
+    <text x="611" y="371" fill="#182e29" font-size="24" font-weight="770" text-anchor="end">37/49</text>
+    <text x="46" y="412" fill="#196451" font-size="22" font-weight="700">재시도 뒤</text>
+    <rect x="270" y="396" width="236" height="20" rx="4" fill="#e3efe6"/>
+    <rect x="270" y="396" width="178" height="20" rx="4" fill="#196451"/>
+    <text x="611" y="413" fill="#182e29" font-size="24" font-weight="770" text-anchor="end">37/49</text>
+    <rect x="28" y="437" width="604" height="142" rx="12" fill="#fffdf8"/>
+    <text x="46" y="473" fill="#182e29" font-size="28" font-weight="780">3회차 · +2</text>
+    <text x="46" y="515" fill="#4b6259" font-size="22" font-weight="700">첫 시도</text>
+    <rect x="270" y="499" width="236" height="20" rx="4" fill="#e3efe6"/>
+    <rect x="270" y="499" width="188" height="20" rx="4" fill="#547065"/>
+    <text x="611" y="516" fill="#182e29" font-size="24" font-weight="770" text-anchor="end">39/49</text>
+    <text x="46" y="557" fill="#196451" font-size="22" font-weight="700">재시도 뒤</text>
+    <rect x="270" y="541" width="236" height="20" rx="4" fill="#e3efe6"/>
+    <rect x="270" y="541" width="197" height="20" rx="4" fill="#196451"/>
+    <text x="611" y="558" fill="#182e29" font-size="24" font-weight="770" text-anchor="end">41/49</text>
+  </g>
+</svg>

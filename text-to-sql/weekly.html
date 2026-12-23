@@ -1,5 +1,5 @@
 ---
-title: "Text-to-SQL 스터디 1–5주차"
+title: "Text-to-SQL 스터디 1–7주차와 마무리"
 layout: null
 permalink: "/text-to-sql/weekly.html"
 ---
@@ -8,8 +8,8 @@ permalink: "/text-to-sql/weekly.html"
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Olist에서 답할 수 있는 질문을 만들다가, 같은 질문을 모델이 다르게 읽는 장면을 만났다. 모델과 입력을 바꿔 보니 같은 점수도 서로 다른 실패를 숨겼다. 다섯 편은 그때마다 무엇을 다시 확인했는지, 그리고 그 결과가 다음 실험을 어떻게 바꿨는지를 따라간다.">
-  <title>Text-to-SQL 스터디 1–5주차</title>
+  <meta name="description" content="Olist에서 답할 수 있는 질문을 만들다가, 같은 질문을 모델이 다르게 읽는 장면을 만났다. 모델과 입력을 바꿔 보니 같은 점수도 서로 다른 실패를 숨겼다. 일곱 편과 마무리 글은 그때마다 무엇을 다시 확인했는지, 그리고 그 결과가 다음 실험을 어떻게 바꿨는지를 따라간다.">
+  <title>Text-to-SQL 스터디 1–7주차와 마무리</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="series">
@@ -17,9 +17,9 @@ permalink: "/text-to-sql/weekly.html"
 <nav class="breadcrumb" aria-label="현재 위치"><a href="../">← 걸어가는 길</a></nav>
 <header>
   <p class="kicker">방성민 · 2026년 10–11월</p>
-  <h1>Text-to-SQL 스터디 1–5주차</h1>
+  <h1>Text-to-SQL 스터디 1–7주차와 마무리</h1>
 </header>
-<p class="series-intro">Olist에서 답할 수 있는 질문을 만들다가, 같은 질문을 모델이 다르게 읽는 장면을 만났다. 모델과 입력을 바꿔 보니 같은 점수도 서로 다른 실패를 숨겼다. 다섯 편은 그때마다 무엇을 다시 확인했는지, 그리고 그 결과가 다음 실험을 어떻게 바꿨는지를 따라간다.</p>
+<p class="series-intro">Olist에서 답할 수 있는 질문을 만들다가, 같은 질문을 모델이 다르게 읽는 장면을 만났다. 모델과 입력을 바꿔 보니 같은 점수도 서로 다른 실패를 숨겼다. 일곱 편과 마무리 글은 그때마다 무엇을 다시 확인했는지, 그리고 그 결과가 다음 실험을 어떻게 바꿨는지를 따라간다.</p>
 <nav aria-label="Text-to-SQL 주차별 글">
 <ol class="series-list">
 <li id="week-1">
@@ -46,6 +46,21 @@ permalink: "/text-to-sql/weekly.html"
   <p class="kicker">5주차 · 11월 5–10일</p>
   <h2><a href="pages/a3-output-instruction.html">A3를 더 깊게 파보기 · Olist 49문항과 BIRD 500문항</a></h2>
   <p>Olist와 BIRD에서 앞선 계획 방식이 달랐다. 논문에서 가져온 분해·스키마 연결을 시험하고, 언제 계획을 쓰거나 SQL을 다시 만들지 살폈다.</p>
+</li>
+<li id="week-6">
+  <p class="kicker">6주차 · 11월 11–17일</p>
+  <h2><a href="pages/retry-first-plan.html">시간 초과 재시도에서 첫 SQL 계획까지</a></h2>
+  <p>두 SQL 모두 실행됐는데 단서를 받은 쪽만 선수 한 명을 평균에서 뺐다. 재시도의 한계를 확인하고, 첫 SQL을 쓰기 전에 세는 순서를 적으면 막을 수 있는지 시험했다.</p>
+</li>
+<li id="week-7">
+  <p class="kicker">7주차 · 11월 18–25일</p>
+  <h2><a href="pages/harness-optimization.html">점수보다 먼저 흔들림을 쟀다 · 하네스 최적화와 새 기준선</a></h2>
+  <p>같은 지시문을 두 번 돌려도 49문항 중 2~6개가 뒤집혔다. 실패를 원인별로 세고, 재시도·계획 지시문·값 검색·다수결을 사전 기준과 3회 반복으로 시험했다.</p>
+</li>
+<li id="wrap-up">
+  <p class="kicker">마무리</p>
+  <h2><a href="pages/study-wrap-up.html">스터디를 마치며 · 7주 동안 확인한 것과 남은 질문</a></h2>
+  <p>채택한 것과 채택하지 않은 것, 풀지 못한 것을 정리했다. 점수를 올린 방법은 찾지 못했고, 무엇이 흔들림보다 큰지 가리는 방법이 남았다.</p>
 </li>
 </ol>
 </nav>

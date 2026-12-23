@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 532" role="img" aria-labelledby="title desc">
+  <title id="title">E0 재시도 세 조건의 정답 수</title>
+  <desc id="desc">Olist 49문항 3회 147시도에서 재시도 없음 122, 오류만 123, 오류와 단서 126이 정답이었다. BIRD 500문항 3회 1,500시도에서는 각각 669, 684, 682였다.</desc>
+  <g font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+    <rect x="0" y="0" width="660" height="532" rx="22" fill="#f5f3ec"/>
+    <text x="28" y="39" fill="#196451" font-size="20" font-weight="800">WEEK 06</text>
+    <text x="28" y="81" fill="#182e29" font-size="31" font-weight="790">E0 재시도 세 조건의 정답</text>
+    <text x="28" y="113" fill="#4b6259" font-size="23" font-weight="600">같은 첫 SQL에서 재시도 방식만 바꿈</text>
+    <rect x="28" y="147" width="604" height="184" rx="12" fill="#fffdf8"/>
+    <text x="46" y="183" fill="#182e29" font-size="28" font-weight="780">Olist 49문항 × 3회</text>
+    <text x="46" y="225" fill="#4b6259" font-size="22" font-weight="700">재시도 없음</text>
+    <rect x="270" y="209" width="236" height="20" rx="4" fill="#e3efe6"/>
+    <rect x="270" y="209" width="196" height="20" rx="4" fill="#547065"/>
+    <text x="611" y="226" fill="#182e29" font-size="24" font-weight="770" text-anchor="end">122/147</text>
+    <text x="46" y="267" fill="#4b6259" font-size="22" font-weight="700">오류만</text>
+    <rect x="270" y="251" width="236" height="20" rx="4" fill="#e3efe6"/>
+    <rect x="270" y="251" width="197" height="20" rx="4" fill="#547065"/>
+    <text x="611" y="268" fill="#182e29" font-size="24" font-weight="770" text-anchor="end">123/147</text>
+    <text x="46" y="309" fill="#196451" font-size="22" font-weight="700">오류 + 단서</text>
+    <rect x="270" y="293" width="236" height="20" rx="4" fill="#e3efe6"/>
+    <rect x="270" y="293" width="202" height="20" rx="4" fill="#196451"/>
+    <text x="611" y="310" fill="#182e29" font-size="24" font-weight="770" text-anchor="end">126/147</text>
+    <rect x="28" y="334" width="604" height="184" rx="12" fill="#fffdf8"/>
+    <text x="46" y="370" fill="#182e29" font-size="28" font-weight="780">BIRD 500문항 × 3회</text>
+    <text x="46" y="412" fill="#4b6259" font-size="22" font-weight="700">재시도 없음</text>
+    <rect x="270" y="396" width="236" height="20" rx="4" fill="#e3efe6"/>
+    <rect x="270" y="396" width="105" height="20" rx="4" fill="#547065"/>
+    <text x="611" y="413" fill="#182e29" font-size="24" font-weight="770" text-anchor="end">669/1,500</text>
+    <text x="46" y="454" fill="#4b6259" font-size="22" font-weight="700">오류만</text>
+    <rect x="270" y="438" width="236" height="20" rx="4" fill="#e3efe6"/>
+    <rect x="270" y="438" width="108" height="20" rx="4" fill="#547065"/>
+    <text x="611" y="455" fill="#182e29" font-size="24" font-weight="770" text-anchor="end">684/1,500</text>
+    <text x="46" y="496" fill="#196451" font-size="22" font-weight="700">오류 + 단서</text>
+    <rect x="270" y="480" width="236" height="20" rx="4" fill="#e3efe6"/>
+    <rect x="270" y="480" width="107" height="20" rx="4" fill="#196451"/>
+    <text x="611" y="497" fill="#182e29" font-size="24" font-weight="770" text-anchor="end">682/1,500</text>
+  </g>
+</svg>

@@ -1,0 +1,114 @@
+---
+title: "7주차 · 점수보다 먼저 흔들림을 쟀다 · 하네스 최적화와 새 기준선"
+kind: "article"
+layout: null
+permalink: "/text-to-sql/pages/harness-optimization.html"
+published_on: "2026-12-21"
+section: "Text-to-SQL"
+category: "Text-to-SQL"
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="같은 지시문을 두 번 돌려도 49문항 중 2~6개가 뒤집혔다. 실패를 원인별로 세고, 시간 초과 재시도와 계획 지시문, 값 검색, 후보 다수결을 사전 기준과 3회 반복으로 시험했다.">
+  <title>7주차 · 점수보다 먼저 흔들림을 쟀다 · 하네스 최적화와 새 기준선 | Text-to-SQL</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="series">
+<main>
+<nav class="breadcrumb" aria-label="현재 위치"><a href="../weekly.html">← Text-to-SQL 시리즈 목차</a></nav>
+<nav class="series-nav" aria-label="주차별 글"><ol>
+<li><a href="olist-questions.html">1주차</a></li>
+<li><a href="benchmark-design.html">2주차</a></li>
+<li><a href="a3-design.html">3주차</a></li>
+<li><a href="a3-repeat.html">4주차</a></li>
+<li><a href="a3-output-instruction.html">5주차</a></li>
+<li><a href="retry-first-plan.html">6주차</a></li>
+<li><a href="harness-optimization.html" aria-current="page">7주차</a></li>
+<li><a href="study-wrap-up.html">마무리</a></li>
+</ol></nav>
+<article>
+<header>
+  <p class="kicker">Text-to-SQL · 7주차 · 방성민</p>
+  <h1>점수보다 먼저 흔들림을 쟀다 · 하네스 최적화와 새 기준선</h1>
+  <p class="period">작업 기록 · 2026년 11월 18–25일</p>
+</header>
+<div class="article-body">
+<p>같은 지시문으로 A3를 두 번 돌렸더니 49문항 중 2~6개의 정오가 뒤집혔다. 문항 단위로 SQL이 글자까지 같은 경우는 4~5개뿐이었다. 한 번의 점수 차이로는 아무것도 말할 수 없다는 뜻이다.</p>
+<p>그래서 7주차는 새 방법을 찾기 전에 <strong>어디서 얼마나 틀리는지, 그리고 그 흔들림보다 큰 개선이 있는지</strong>부터 쟀다. 한 번에 한 조건만 바꾸고, 판단 기준을 결과를 보기 전에 적고, 3회씩 돌렸다.</p>
+
+<h2>실패 25건을 먼저 세어 봤다</h2>
+<p>기존 A3의 한 실행에서 틀린 25건을 채점기가 남긴 사유로 나눴다. 모델 호출 없이 저장된 결과만 읽었다.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="실패 원인별 건수"><table>
+<thead>
+<tr><th align="left">실패 원인</th><th align="right">건수</th><th align="right">비율</th></tr>
+</thead>
+<tbody><tr><td align="left">시간 초과(실행 중단)</td><td align="right">12</td><td align="right">약 48%</td></tr>
+<tr><td align="left">값이 다름(답이 틀림)</td><td align="right">10</td><td align="right">약 40%</td></tr>
+<tr><td align="left">문법 오류·열 수 불일치 등</td><td align="right">3</td><td align="right">약 12%</td></tr>
+</tbody></table></div>
+<p>절반 가까이가 시간 초과였다. 시간 초과는 SQL이 10초 제한을 넘겨 중단된 것이고, 같은 문항 몇 개가 반복해서 걸렸다. 값이 다른 40%는 이 주에 만든 재시도로는 건드릴 수 없는 영역이었다.</p>
+
+<h2>시간 초과 때 단서를 붙여 다시 쓰게 하기</h2>
+<p>시간 초과한 문항만 골라, 저장된 계획과 SQL에서 출발해 한 번 다시 쓰게 했다. 단서 없이 “10초를 넘어 중단됨”만 알려 주는 <code>basic</code>과, 거기에 SQLite 실행 계획에서 읽은 관찰 한 줄을 더한 <code>hint</code>를 비교했다. 시간 초과 11건을 두 번씩, 총 22번 시도했다.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="재시도 방식별 통과 수"><table>
+<thead>
+<tr><th align="left">방식</th><th align="right">1차</th><th align="right">2차</th><th align="right">합계 /22</th></tr>
+</thead>
+<tbody><tr><td align="left">basic (단서 없음)</td><td align="right">1/11</td><td align="right">2/11</td><td align="right">3</td></tr>
+<tr><td align="left">hint (실행 계획 관찰)</td><td align="right">6/11</td><td align="right">3/11</td><td align="right">9</td></tr>
+</tbody></table></div>
+<p>건별로 보면 hint만 통과한 건이 6, basic만 통과한 건이 0이었다. 단서의 방향은 분명했다. 다만 같은 hint도 세 번 돌리면 6, 3, 4건으로 흔들렸다. 정답 SQL을 보지 않은 문항 5건에서 다시 시험했을 때도 hint 5/5, basic 1/5로 같은 방향이었다.</p>
+<p>이 재시도를 A3 실행에 연결해 첫 시도가 끝난 뒤 시간 초과 문항에만 붙이고 3회를 순차로 돌렸다.</p>
+<figure>
+  <img src="../figures/07-hint-retry.svg" width="660" height="593" alt="A3 실행에 단서 재시도를 붙인 3회 결과. 첫 시도 정답은 1회차 45, 2회차 37, 3회차 39이고, 재시도 뒤 최종 정답은 각각 46, 37, 41이다.">
+  <figcaption>Olist 49문항. 재시도는 첫 시도가 시간 초과한 문항에만 한 번 적용했고, 첫 시도 결과 파일은 그대로 두었다.</figcaption>
+</figure>
+<p>합계는 121에서 124로 +3이었다. 시험 전에 정한 주 기준은 “3회 모두 최종 정답이 첫 시도보다 높다”였는데 2회차가 +0이라 충족하지 못했다. 시간 초과 문항이 구조적으로 느린 것뿐인 회차에서는 재시도가 아무것도 살리지 못한다. 그래서 판정은 “효과 확인 불가”이고, 비용이 거의 없는 작은 이득으로 개인 연구에서만 남겼다. 더 눈에 띄는 것은 첫 시도 정답 자체가 45, 37, 39로 재시도 이득보다 훨씬 크게 흔들린 점이다.</p>
+
+<h2>느린 SQL은 문항이 어려워서가 아니었다</h2>
+<p>추론 설정을 바꿔도 <code>hjy-001</code>, <code>bcds-001</code>, <code>bcds-002</code>는 계속 시간 초과였다. 저장된 SQL을 같은 DB에서 직접 실행해 시간을 쟀다. 정답 SQL은 세 문항 모두 0.2~0.3초였고, 모델 SQL은 60초가 지나도 끝나지 않았다. 느린 것은 문항이 아니라 SQL이었다.</p>
+<p>실행 계획을 보면 SQLite가 고객 목록을 바깥 반복으로 잡고 고객마다 주문 전체를 다시 훑었다. 정답 SQL은 중간 결과를 <code>WITH x AS MATERIALIZED (...)</code>로 먼저 한 번 계산해 두고 있었다. 느린 SQL의 <code>AS (</code>를 <code>AS MATERIALIZED (</code>로만 바꿔 다시 쟀더니 <code>hjy-001</code>과 <code>bcds-002</code>의 시간이 사라졌다. <code>bcds-001</code>은 줄지 않았다. 모델이 기준 주문 48,134건마다 재주문을 따로 조회하는 <code>EXISTS</code>를 쓴 것이 또 다른 원인이었다. 행 하나당 약 22ms가 걸렸고, 전체로는 약 1,000초로 추정됐다. 10초 제한의 100배다.</p>
+<p>이 표현을 재시도 단서에 넣은 <code>mat</code>은 정답 SQL을 본 세 문항에서 5건 중 4건을 풀었다. 하지만 이 표현은 그 문항의 정답 SQL을 본 뒤에 찾은 것이었다. 정답 SQL을 보지 않은 문항에서는 hint 8/11, mat 7/11로 나을 게 없었다. 정답을 본 문항에서만 좋아 보이는 개선이라 채택하지 않았다.</p>
+<details>
+<summary>모델 호출 없이 저장된 SQL의 힌트만 바꿔 다시 실행해 본 결과</summary>
+<p>시간 초과 SQL 11건의 모든 일반 CTE에 <code>MATERIALIZED</code>를 붙여 같은 10초 제한으로 다시 실행했다. 6건이 0.3~0.7초에 끝났고, 문항으로는 6개 중 3개가 통과로 바뀌었다. <code>NOT MATERIALIZED</code>를 붙인 23건은 모두 여전히 10초에 끊겼다. 통과한 CTE SQL 20개에 같은 변형을 적용해도 결과는 모두 같았다. 저장된 SQL을 한 번씩 실행한 값이라 시스템에 넣었을 때의 점수가 아니라 상한이다.</p>
+<p>시간 초과가 난 뒤에만 적용하면 이미 맞히던 문항은 건드릴 수 없다. 이 단계를 시스템에 넣어 3회 측정하는 것이 다음 후보로 남았다.</p>
+</details>
+
+<h2>계획에 한 줄을 더해도 점수는 오르지 않았다</h2>
+<p>두 가지 한 줄을 시험했다. 하나는 “바깥 행마다 다시 실행되는 서브쿼리를 계획하지 말고 먼저 한 번 집계해 두라”는 효율 한 줄이다. 3회 합계가 119로 기존 121~122와 비슷해 효과를 확인하지 못했다. 처음 돌린 2회차에는 동시에 돌린 탓에 모델 호출 실패 9건이 섞여 혼자 다시 돌렸다.</p>
+<p>다른 하나는 조건 충실 한 줄이다. 틀린 값 40%를 살펴보니 두 문항의 조건이 “배송 완료 주문만”인데 계획이 이를 “배송 완료 일시가 있는 주문”으로 바꿔 쓰고 있었다. 데이터에는 상태가 배송 완료인데 배송일이 없는 주문이 8건, 상태는 아닌데 배송일이 있는 주문이 6건 있어 두 집합이 다르다. 오류는 SQL이 아니라 계획에서 시작됐다. “조건이 상태나 결과를 말하면 그 상태 자체를 기준으로 계획하라”를 더하자 날짜 기준으로 쓴 건이 42번 중 7번에서 2번으로 줄었고, 3회 모두 틀리던 <code>hard-011</code>이 3회 모두 정답이 됐다. 하지만 전체 정답은 122 대 122로 같았다. 신호가 되는 문항이 <code>hard-011</code> 하나뿐이라 효과는 확인하지 못했고 방향만 남았다.</p>
+<p>추론 설정은 low와 high를 한 번씩 돌렸다. 정답은 41과 41로 medium의 범위(38~43) 안이었고, high는 시간이 약 40% 더 걸렸다.</p>
+
+<h2>값 검색은 질문에 철자가 있어야 한다</h2>
+<p>한국어 질문의 “배송 완료”가 DB 값 <code>delivered</code>임을 모델이 모를 때가 있다. 시장에서 값 검색에 쓰는 BM25가 도움이 될지, 질문만으로 DB의 모든 문자열 값을 검색해 정답 SQL에 나오는 값이 상위 몇 개 안에 드는지 모델 호출 없이 쟀다.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="BM25 값 검색 재현율"><table>
+<thead>
+<tr><th align="left">데이터</th><th align="right">값이 필요한 문항</th><th align="right">상위 1</th><th align="right">상위 10</th><th align="right">상위 50</th></tr>
+</thead>
+<tbody><tr><td align="left">Olist (한국어 질문)</td><td align="right">38</td><td align="right">4%</td><td align="right">4%</td><td align="right">4%</td></tr>
+<tr><td align="left">BIRD 500문항 (영어 질문)</td><td align="right">378</td><td align="right">24%</td><td align="right">51%</td><td align="right">57%</td></tr>
+</tbody></table></div>
+<p>Olist는 필요한 값의 95%가 질문에 철자로 나오지 않았다. 어휘 검색은 같은 글자가 나와야 점수가 나오기 때문에 구조적으로 풀 수 없다. BIRD에서도 철자가 있는 값은 상위 10개 안에서 61%만 찾았다. 막히는 곳은 검색 알고리즘이 아니라 질문의 말을 DB 값으로 옮기는 사전이었다. BM25 후보에 한국어 사전 확장을 붙여 3회 돌렸지만(40·39·39), 신호를 볼 문항이 대부분 이미 3/3이라 효과를 확인하지 못했다.</p>
+
+<h2>새 기준선에서 후보 3개 다수결을 시험했다</h2>
+<p>팀 코드가 앞으로 나아가 환경을 다시 잠그고 기준선을 새로 쟀다. 옵션 없이 3회 돌린 결과는 39·39·38이었다. 3회 모두 통과한 문항이 33개, 섞인 문항이 11개, 항상 실패한 문항이 5개였다. 시간 초과는 11건이었다. 이 위에서 SQL 후보를 세 개 만들어 결과가 가장 많이 겹치는 것을 고르는 다수결을 같은 방식으로 3회 돌렸다.</p>
+<figure>
+  <img src="../figures/08-vote-scores.svg" width="660" height="532" alt="새 기준선과 후보 3개 다수결의 회차별 정답. 새 기준선은 39, 39, 38이고 다수결은 38, 42, 44이다.">
+  <figcaption>같은 49문항을 세 번 풀었다. 결과를 보기 전에 정한 기준은 두 가지였다. 3회 모두 40 이상, 그리고 회차마다 정오가 갈리는 문항이 5개 이하.</figcaption>
+</figure>
+<p>합계는 116에서 124로 올랐다. 하지만 1회차가 38로 기준 40에 못 미쳤고, 정오가 갈리는 문항은 9개로 5개 이하라는 기준도 넘지 못했다. 맞던 문항을 새로 틀리게 한 경우는 사전에 정한 항목에서 0개였다. 평균은 올랐지만 사전 기준을 충족하지 못해 판정은 “효과 확인 불가”다. 회차마다 38에서 44까지 달라서, 더 올랐다고 말하려면 반복을 늘려야 한다.</p>
+<h2>7주차에 남은 것</h2>
+<p>점수를 눈에 띄게 올린 방법은 없었다. 대신 비용이 거의 없는 작은 이득(시간 초과 단서 재시도), 정답을 본 문항에서만 좋아 보인 가짜 개선(<code>mat</code>), 막다른 길(글자 규칙으로 값 오답 거르기, BM25)을 구분해 남겼다. 같은 설정도 3회에서 38~42로 흔들리므로, 이 숫자들은 모두 “확인했다”가 아니라 “이 조건에서 이렇게 보였다”이다.</p>
+</div>
+</article>
+<footer>
+<nav class="post-nav" aria-label="앞뒤 글"><a rel="prev" href="retry-first-plan.html"><small>← 6주차</small><span>시간 초과 재시도에서 첫 SQL 계획까지</span></a><a rel="next" href="study-wrap-up.html"><small>마무리 →</small><span>스터디를 마치며 · 7주 동안 확인한 것과 남은 질문</span></a></nav>
+<p><a href="../weekly.html">시리즈 목차로</a></p>
+</footer>
+</main>
+</body>
+</html>
